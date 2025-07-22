@@ -15,31 +15,31 @@ export interface Paper {
 }
 
 export const papers: Paper[] = [
-  // {
-  //   title: 'FlowForge',
-  //   subtitle: 'Guiding the Creation of Multi-agent Workflows with Interactive Visualizations as a Thinking Scaffold',
-  //   type: 'publication',
-  //   authors: ['Pan Hao', 'Dongyeop Kang','Nick Hinds','Qianwen Wang'],
-  //   venue: 'VIS 2025',
-  //   resources: [
-  //     // {
-  //     //   type: 'Paper',
-  //     //   link: `https://arxiv.org/pdf/2404.06733`,
-  //     // },
-  //     // {
-  //     //   type: 'DOI',
-  //     //   link: `https://arxiv.org/abs/2404.06733`,
-  //     // },
-  //     // {
-  //     //   type: 'Video',
-  //     //   link: `https://www.youtube.com/watch?v=jfC0G34mLz0`,
-  //     // },
-  //   ],
-  //   thumbnail: '/thumbnails/flowforge.png',
-  //   award: '',
-  //   note: '',
-  //   tags: ['portfolio'],
-  // },
+  {
+    title: 'FlowForge',
+    subtitle: 'Guiding the Creation of Multi-agent Workflows with Design Space Visualization as a Thinking Scaffold',
+    type: 'publication',
+    authors: ['Pan Hao', 'Dongyeop Kang','Nick Hinds','Qianwen Wang'],
+    venue: 'VIS 2025',
+    resources: [
+      {
+        type: 'Paper',
+        link: `http://arxiv.org/abs/2507.15559`,
+      },
+      // {
+      //   type: 'DOI',
+      //   link: `https://arxiv.org/abs/2404.06733`,
+      // },
+      // {
+      //   type: 'Video',
+      //   link: `https://www.youtube.com/watch?v=jfC0G34mLz0`,
+      // },
+    ],
+    thumbnail: '/thumbnails/flowforge.png',
+    award: '',
+    note: '',
+    tags: ['portfolio'],
+  },
   {
     title: 'Incremental XAI',
     subtitle: 'Memorable Understanding of AI with Incremental Explanations',

@@ -24,7 +24,7 @@ export default function Publications() {
   ];
 
   return (
-    <div className="flex flex-col gap-20 mt-20">
+    <div className="flex flex-col gap-25 mt-25">
       {portfolio.map((topic) => (
         <div key={topic.name}>
           <div className={`mb-8 font-semibold text-2xl ${serif.className} text-center`}>

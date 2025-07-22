@@ -20,22 +20,25 @@ export default function NewsPage() {
       </div>
       <div className="flex flex-col gap-2">
 
-        {/* <p> 
-            2025/07 - FlowForge is accepted by VIS'25!
-        </p> */}
+        <p> 
+            2025/07 - <a href="https://arxiv.org/abs/2507.15559" target="_blank" rel="noopener noreferrer" className="underline">FlowForge</a>{" "}
+            is accepted to VIS'25, Vienna, Austria.
+        </p>
 
-        {/* <p>
-          2025/06 - We are calling the 
-          <a href="https://visxgenai.github.io/" rel="noopener noreferrer" className="underline">1st Workshop on GenAI, Agents, and the Future of VIS</a>{" "}
-          at VIS'25, calling for submissions!
-        </p> */}
-        
         <p>
-          2024/08 - I started my PhD at University of Minnesota, Twin Cities! 
+          2025/06 - VIS'25 workshop on {" "}
+          <a href="https://visxgenai.github.io/" target="_blank" className="underline">GenAI, Agents, and the Future of VIS</a>{" "}
+          is calling for participation on <b>short papers and challenges</b>. 
+        </p>
+        <p>
+          2024/09 - Received the GAGE fellowship from College of Science & Engineering.
+        </p>
+        <p>
+          2024/08 - Started my PhD at University of Minnesota, Twin Cities! 
         </p>
         <p>
           2024/01 - <a href="https://arxiv.org/abs/2404.06733" rel="noopener noreferrer" className="underline">Incremental XAI</a>{" "}  
-          at NUS is accepted by CHI'24.
+          at NUS is accepted to CHI'24.
         </p>
         <p>
           2023/06 - I graduated from Wuhan University ❀
