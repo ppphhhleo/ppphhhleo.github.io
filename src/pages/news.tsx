@@ -26,9 +26,9 @@ export default function NewsPage() {
         </p>
 
         <p>
-          2025/06 - VIS'25 workshop on {" "}
+          2025/06 - Our workshop on {" "}
           <a href="https://visxgenai.github.io/" target="_blank" className="underline">GenAI, Agents, and the Future of VIS</a>{" "}
-          is calling for participation on <b>short papers and challenges</b>. 
+          is calling for participation on <b>short papers and challenges</b>! 
         </p>
         <p>
           2024/09 - Received the GAGE fellowship from College of Science & Engineering.
