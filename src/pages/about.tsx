@@ -4,6 +4,7 @@ import Profile from '@/pages/profile';
 import Links from '@/pages/links';
 import Email from '@/components/email';
 import Names from '@/components/names';
+import Pin from '@/pages/pin';
 
 export default function About() {
   
@@ -29,8 +30,8 @@ export default function About() {
           <p>
             My research centers around Human–AI Collaboration by designing and
             developing novel interactive visualizations and interfaces that make
-            people intuitively engage with Generative AI in critical domains,
-            including sensemaking, design support, and scholarly activity. 
+            people intuitively engage with <b>Generative AI and LLM Agents (computer-user, GUI-based)</b> that deliver adaptive and just-in-time guidance in professional scenarios,
+            including visual analytics and design authoring. 
           </p>
           <p>
             I received my B.Eng degree at Wuhan University. I’m
@@ -42,7 +43,7 @@ export default function About() {
           <p>
             Please reach out if you think we share ideas {':) '}          
             <Email />        
-            <Links />
+            {/* <Pin /> */}
           </p>
 
         </div>

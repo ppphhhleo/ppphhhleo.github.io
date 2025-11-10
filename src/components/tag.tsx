@@ -32,7 +32,7 @@ export default function Tag({
     },
     brian: {
       color: isDarkMode ? '#D7CAC3' : '#A19792',
-      url: 'https://www.brianlim.net/',
+      url: 'https://www.comp.nus.edu.sg/cs/people/brianlim/',
     },
     fan: {
       color: isDarkMode ? '#D7CAC3' : '#A19792',

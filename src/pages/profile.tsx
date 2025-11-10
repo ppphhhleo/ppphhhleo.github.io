@@ -1,3 +1,4 @@
+import Links from '@/pages/links';
 
 export default function Profile() {
 
@@ -13,6 +14,7 @@ export default function Profile() {
           New Orleans, 2024
         </div>
       </div>
+      <Links />
     </div>
   );
 }
