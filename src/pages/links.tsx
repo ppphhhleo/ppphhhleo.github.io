@@ -12,6 +12,10 @@ export default function Links() {
           name: 'Github',
           link: 'https://github.com/ppphhhleo',
         },
+        {
+          name: 'Insta',
+          link: 'https://www.instagram.com/ppphhhleo/',
+        }
       ].map((u) => (
         <a
           key={u.name}
