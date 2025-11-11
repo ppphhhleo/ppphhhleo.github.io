@@ -26,6 +26,10 @@ export const papers: Paper[] = [
         type: 'Paper',
         link: `http://arxiv.org/abs/2507.15559`,
       },
+      {
+        type: 'Project',
+        link: 'https://visual-intelligence-umn.github.io/FlowForge/#/',
+      },  
       // {
       //   type: 'DOI',
       //   link: `https://arxiv.org/abs/2404.06733`,
