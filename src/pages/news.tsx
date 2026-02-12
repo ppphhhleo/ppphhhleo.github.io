@@ -37,7 +37,7 @@ export default function NewsPage() {
           2024/08 - Started my PhD at University of Minnesota, Twin Cities! 
         </p>
         <p>
-          2024/01 - <a href="https://arxiv.org/abs/2404.06733" rel="noopener noreferrer" className="underline">Incremental XAI</a>{" "}  
+          2024/01 - <a href="https://arxiv.org/abs/2404.06733" target="_blank" rel="noopener noreferrer" className="underline">Incremental XAI</a>{" "}  
           at NUS is accepted to CHI'24.
         </p>
         <p>
