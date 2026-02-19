@@ -20,14 +20,14 @@ export default function Email() {
       {copied ? (
         <>
           {email}
-          <span className="hidden group-hover:inline text-sm font-normal text-gray-500">
+          <span className="hidden group-hover:inline text-sm font-normal text-[--muted]">
             {" Copied!"}
           </span>
         </>
       ) : (
         <>
           {email}
-          <span className="hidden group-hover:inline text-sm font-normal text-gray-500">
+          <span className="hidden group-hover:inline text-sm font-normal text-[--muted]">
             {" (Click to copy)"}
           </span>
         </>

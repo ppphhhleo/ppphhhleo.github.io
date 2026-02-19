@@ -1,3 +1,5 @@
+'use client';
+
 import Link from '@/assets/link.svg';
 
 export default function Links() {
@@ -19,7 +21,10 @@ export default function Links() {
       ].map((u) => (
         <a
           key={u.name}
-          className="flex items-center gap-1 hover:text-[#2f4488] transition"
+          className="flex items-center gap-1 transition"
+          style={{ }}
+          onMouseEnter={(e) => e.currentTarget.style.color = 'var(--link-hover)'}
+          onMouseLeave={(e) => e.currentTarget.style.color = ''}
           href={u.link}
           target="_blank"
           rel="noopener noreferrer"

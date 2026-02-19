@@ -4,30 +4,21 @@ import { serif } from '@/app/fonts';
 import { papers } from '@/lib/portfolio-data';
 import { useEffect, useState } from 'react';
 
-const venueStylesLight: Record<string, { bg: string; border: string; text: string; shadow: string }> = {
-  Preprint: { bg: '#f7f4f560', border: '#f7f4f580', text: '#393348', shadow: '#f7f4f5' },
-  VIS:      { bg: '#f7f4f560', border: '#f7f4f580', text: '#40658c', shadow: '#f7f4f5' },
-  CHI:      { bg: '#f7f4f560', border: '#f7f4f580', text: '#e7494b', shadow: '#f7f4f5' },
+const venueColorVar: Record<string, string> = {
+  Preprint: 'var(--badge-preprint)',
+  VIS:      'var(--badge-vis)',
+  CHI:      'var(--badge-chi)',
 };
-
-const venueStylesDark: Record<string, { bg: string; border: string; text: string; shadow: string }> = {
-  Preprint: { bg: '#f7f4f515', border: '#f7f4f530', text: '#393348', shadow: '#f7f4f5' },
-  VIS:      { bg: '#f7f4f515', border: '#f7f4f530', text: '#40658c', shadow: '#f7f4f5' },
-  CHI:      { bg: '#f7f4f515', border: '#f7f4f530', text: '#e7494b', shadow: '#f7f4f5' },
-};
-
-const defaultStyleLight = { bg: '#f7f4f560', border: '#f7f4f580', text: '#393348', shadow: '#f7f4f5' };
-const defaultStyleDark = { bg: '#f7f4f515', border: '#f7f4f530', text: '#393348', shadow: '#f7f4f5' };
 
 export default function Publications() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [visibleItems, setVisibleItems] = useState<Set<number>>(new Set());
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const darkMode =
-        window.matchMedia &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setIsDarkMode(darkMode);
+    const count = papers.filter((p) => p.tags.includes('portfolio')).length;
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        setVisibleItems((prev) => new Set(prev).add(i));
+      }, i * 150);
     }
   }, []);
 
@@ -51,58 +42,48 @@ export default function Publications() {
     <div className="flex flex-col gap-25 mt-25">
       {portfolio.map((topic) => (
         <div key={topic.name}>
-          <div className={`mb-8 font-semibold text-2xl ${serif.className} text-center text-[#2f4488] dark:text-[#e3f0f2]`}>
+          <div className={`mb-8 font-semibold text-2xl ${serif.className} text-center text-[#2f4488] dark:text-[#ffc242]`}>
             {topic.name}
           </div>
           <div className="flex flex-col gap-12 md:gap-6">
-            {topic.papers.map((publication) => (
+            {topic.papers.map((publication, index) => (
               <div
                 key={publication.subtitle}
                 className="flex flex-col md:flex-row-reverse items-start w-full gap-4 md:gap-8"
+                style={{
+                  opacity: visibleItems.has(index) ? 1 : 0,
+                  transform: visibleItems.has(index) ? 'translateY(0)' : 'translateY(20px)',
+                  transition: 'opacity 0.5s ease-out, transform 0.5s ease-out',
+                }}
               >
                 {/* Image */}
-                {(() => {
-                  const styles = isDarkMode ? venueStylesDark : venueStylesLight;
-                      const defaultStyle = isDarkMode ? defaultStyleDark : defaultStyleLight;
-                      const style = styles[publication.venue] || defaultStyle;
-                  return (
-                    <div
-                      className="max-w-[400px] md:w-[260px] md:min-w-[260px]"
-                      style={{
-                        filter: `drop-shadow(0 2px 4px ${style.shadow})`,
-                      }}
-                    >
-                      <img
-                        className="w-full rounded-sm"
-                        src={publication.thumbnail}
-                        alt={publication.title}
-                      />
-                    </div>
-                  );
-                })()}
+                <div className="max-w-[400px] md:w-[260px] md:min-w-[260px]">
+                  <img
+                    className="w-full rounded-2xl"
+                    style={{
+                      borderWidth: 1,
+                      borderColor: 'var(--thumb-border)',
+                    }}
+                    src={publication.thumbnail}
+                    alt={publication.title}
+                  />
+                </div>
 
                 {/* Text content */}
                 <div className="flex flex-col gap-1 w-full">
                   {/* Venue */}
                   <div className="flex items-center gap-2">
-                    {(() => {
-                      const styles = isDarkMode ? venueStylesDark : venueStylesLight;
-                      const defaultStyle = isDarkMode ? defaultStyleDark : defaultStyleLight;
-                      const style = styles[publication.venue] || defaultStyle;
-                      return (
-                        <span
-                          className="text-sm font-bold px-3 py-1 rounded-full backdrop-blur-md shadow-sm"
-                          style={{
-                            backgroundColor: style.bg,
-                            borderWidth: 1,
-                            borderColor: style.border,
-                            color: style.text,
-                          }}
-                        >
-                          {publication.venue}{publication.year ? ` ${publication.year}` : ''}
-                        </span>
-                      );
-                    })()}
+                    <span
+                      className="text-sm font-bold px-3 py-1 rounded-full backdrop-blur-md shadow-sm"
+                      style={{
+                        backgroundColor: 'var(--badge-bg)',
+                        borderWidth: 1,
+                        borderColor: 'var(--badge-border)',
+                        color: venueColorVar[publication.venue] || 'var(--badge-default)',
+                      }}
+                    >
+                      {publication.venue}{publication.year ? ` ${publication.year}` : ''}
+                    </span>
                   </div>
 
                   {/* Title + Subtitle */}
@@ -130,7 +111,7 @@ export default function Publications() {
                         >
                           {author}
                         </span>
-                        <span className="text-zinc-400">
+                        <span style={{ color: 'var(--muted-light)' }}>
                           {index < publication.authors.length - 1 ? ', ' : ''}
                         </span>
                       </span>
@@ -149,7 +130,7 @@ export default function Publications() {
                   {/* Resources*/}
                   <div className="flex gap-10">
                     {publication.resources.length === 0 ? (
-                      <p className="text-zinc-400">Coming Soon</p>
+                      <p style={{ color: 'var(--muted-light)' }}>Coming Soon</p>
                     ) : (
                       publication.resources.map((resource) => (
                         <a
@@ -157,12 +138,10 @@ export default function Publications() {
                           href={resource.link}
                           target="_blank"
                           rel={`${resource.type === 'Paper' ? 'noopener' : ''} noreferrer`}
-                          className="
-                            text-zinc-400 
-                            hover:text-emerald-600 
-                            dark:hover:text-emerald-300 
-                            transition-all duration-100
-                          "
+                          className="transition-all duration-100"
+                          style={{ color: 'var(--muted)' }}
+                          onMouseEnter={(e) => e.currentTarget.style.color = 'var(--link-hover)'}
+                          onMouseLeave={(e) => e.currentTarget.style.color = ''}
                         >
                           {resource.type}
                         </a>

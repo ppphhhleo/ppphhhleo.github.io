@@ -10,7 +10,7 @@ export default function Profile() {
           src="portrait/portrait2024-12.JPG"
           alt="A photo of Pan Hao"
         />
-        <div className="mt-2 text-center text-sm text-gray-700 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="mt-2 text-center text-sm opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: 'var(--muted)' }}>
           New Orleans, 2024
         </div>
       </div>

@@ -3,7 +3,9 @@
     "allow": [
       "Bash(open:*)",
       "WebFetch(domain:www.arxiv.org)",
-      "WebFetch(domain:huemint.com)"
+      "WebFetch(domain:huemint.com)",
+      "Bash(npm run build:*)",
+      "Bash(git stash:*)"
     ]
   }
 }

@@ -10,7 +10,7 @@ export default function Home() {
         <News />
         <Publications />
       </main>
-      <footer className="flex flex-wrap items-center p-8 text-zinc-400 text-sm">
+      <footer className="flex flex-wrap items-center p-8 text-sm" style={{ color: 'var(--muted-light)' }}>
         Nanning, Minneapolis<br/>
         Last Updated: June, 2025
       </footer>
