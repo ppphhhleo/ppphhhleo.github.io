@@ -5,19 +5,19 @@ import { papers } from '@/lib/portfolio-data';
 import { useEffect, useState } from 'react';
 
 const venueStylesLight: Record<string, { bg: string; border: string; text: string; shadow: string }> = {
-  Preprint: { bg: '#ffffff60', border: '#ffffff80', text: '#2a3c58', shadow: '#ffffff' },
-  VIS:      { bg: '#ffffff60', border: '#ffffff80', text: '#f8a377', shadow: '#ffffff' },
-  CHI:      { bg: '#ffffff60', border: '#ffffff80', text: '#c16977', shadow: '#ffffff' },
+  Preprint: { bg: '#f7f4f560', border: '#f7f4f580', text: '#393348', shadow: '#f7f4f5' },
+  VIS:      { bg: '#f7f4f560', border: '#f7f4f580', text: '#40658c', shadow: '#f7f4f5' },
+  CHI:      { bg: '#f7f4f560', border: '#f7f4f580', text: '#e7494b', shadow: '#f7f4f5' },
 };
 
 const venueStylesDark: Record<string, { bg: string; border: string; text: string; shadow: string }> = {
-  Preprint: { bg: '#e3f0f260', border: '#e3f0f280', text: '#2a3c58', shadow: '#e3f0f2' },
-  VIS:      { bg: '#e3f0f260', border: '#e3f0f280', text: '#f8a377', shadow: '#e3f0f2' },
-  CHI:      { bg: '#e3f0f260', border: '#e3f0f280', text: '#c16977', shadow: '#e3f0f2' },
+  Preprint: { bg: '#f7f4f515', border: '#f7f4f530', text: '#393348', shadow: '#f7f4f5' },
+  VIS:      { bg: '#f7f4f515', border: '#f7f4f530', text: '#40658c', shadow: '#f7f4f5' },
+  CHI:      { bg: '#f7f4f515', border: '#f7f4f530', text: '#e7494b', shadow: '#f7f4f5' },
 };
 
-const defaultStyleLight = { bg: '#ffffff60', border: '#ffffff80', text: '#2a3c58', shadow: '#ffffff' };
-const defaultStyleDark = { bg: '#e3f0f260', border: '#e3f0f280', text: '#2a3c58', shadow: '#e3f0f2' };
+const defaultStyleLight = { bg: '#f7f4f560', border: '#f7f4f580', text: '#393348', shadow: '#f7f4f5' };
+const defaultStyleDark = { bg: '#f7f4f515', border: '#f7f4f530', text: '#393348', shadow: '#f7f4f5' };
 
 export default function Publications() {
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -91,7 +91,7 @@ export default function Publications() {
                       const style = styles[publication.venue] || defaultStyle;
                       return (
                         <span
-                          className="text-xs font-medium px-2.5 py-0.5 rounded-full backdrop-blur-md shadow-sm"
+                          className="text-sm font-bold px-3 py-1 rounded-full backdrop-blur-md shadow-sm"
                           style={{
                             backgroundColor: style.bg,
                             borderWidth: 1,
