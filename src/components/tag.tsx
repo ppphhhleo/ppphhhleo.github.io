@@ -27,27 +27,27 @@ export default function Tag({
     };
   } = {
     qianwen: {
-      color: isDarkMode ? '#F48175' : '#EC6556',
+      color: '#bd2f4d',
       url: 'https://qianwen.info/',
     },
     brian: {
-      color: isDarkMode ? '#D7CAC3' : '#A19792',
+      color: '#107c7a',
       url: 'https://www.comp.nus.edu.sg/cs/people/brianlim/',
     },
     fan: {
-      color: isDarkMode ? '#D7CAC3' : '#A19792',
+      color: '#107c7a',
       url: 'http://www.lmars.whu.edu.cn/prof_web/fanhong/index.html#/',
     },
     // umn: {
-    //   color: isDarkMode ? '#F48175' : '#EC6556',
+    //   color: '#bd2f4d',
     //   url: 'https://www.umn.edu/',
     // },
     cse: {
-      color: isDarkMode ? '#F48175' : '#EC6556',
+      color: '#2f4488',
       url: 'https://cse.umn.edu/',
     },
     whu: {
-      color: isDarkMode ? '#D7CAC3' : '#A19792',
+      color: '#2f4488',
       url: 'https://en.whu.edu.cn/',
     },
   };

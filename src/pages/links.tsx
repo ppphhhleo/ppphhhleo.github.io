@@ -19,7 +19,7 @@ export default function Links() {
       ].map((u) => (
         <a
           key={u.name}
-          className="flex items-center gap-1 hover:text-zinc-400 transition"
+          className="flex items-center gap-1 hover:text-[#2f4488] transition"
           href={u.link}
           target="_blank"
           rel="noopener noreferrer"

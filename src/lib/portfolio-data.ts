@@ -4,6 +4,7 @@ export interface Paper {
   type: 'publication' | 'demo';
   authors: string[];
   venue: string;
+  year: string;
   resources: {
     type: string;
     link: string;
@@ -11,7 +12,7 @@ export interface Paper {
   thumbnail: string;
   award: string;
   note: string;
-  tags: ('visualization' | 'human-ai' | 'xai' | 'portfolio')[];
+  tags: ('AI' | 'VIS' | 'HCI' | 'portfolio')[];
 }
 
 export const papers: Paper[] = [
@@ -20,7 +21,8 @@ export const papers: Paper[] = [
     subtitle: 'Guiding the Creation of Multi-agent Workflows with Design Space Visualization as a Thinking Scaffold',
     type: 'publication',
     authors: ['Pan Hao', 'Dongyeop Kang','Nick Hinds','Qianwen Wang'],
-    venue: 'VIS 2025',
+    venue: 'VIS',
+    year: '2025',
     resources: [
       {
         type: 'Paper',
@@ -39,17 +41,40 @@ export const papers: Paper[] = [
       //   link: `https://www.youtube.com/watch?v=jfC0G34mLz0`,
       // },
     ],
-    thumbnail: '/thumbnails/flowforge.png',
+    thumbnail: '/thumbnails/flowforge-layers.png',
     award: '',
     note: '',
-    tags: ['portfolio'],
+    tags: ['portfolio', 'AI', 'VIS', 'HCI'],
+  },
+  {
+    title: 'Scaling Unverifiable Rewards',
+    subtitle: 'A Case Study on Visual Insights',
+    type: 'publication',
+    authors: ['Shuyu Gan', 'James Mooney', 'Pan Hao', 'Renxiang Wang', 'Mingyi Hong', 'Qianwen Wang', 'Dongyeop Kang'],
+    venue: 'Preprint',
+    year: '',
+    resources: [
+      {
+        type: 'Paper',
+        link: 'https://arxiv.org/abs/2512.22650',
+      },
+      {
+        type: 'Project',
+        link: 'https://minnesotanlp.github.io/insight-scaling-webpage/',
+      },
+    ],
+    thumbnail: '/thumbnails/insight-scaling.png',
+    award: '',
+    note: '',
+    tags: ['portfolio', 'AI', 'VIS'],
   },
   {
     title: 'Incremental XAI',
     subtitle: 'Memorable Understanding of AI with Incremental Explanations',
     type: 'publication',
     authors: ['Jessica Bo', 'Pan Hao', 'Brian Lim'],
-    venue: 'CHI 2024',
+    venue: 'CHI',
+    year: '2024',
     resources: [
       {
         type: 'Paper',
@@ -67,7 +92,7 @@ export const papers: Paper[] = [
     thumbnail: '/thumbnails/incremental-xai.jpg',
     award: '',
     note: '',
-    tags: ['portfolio'],
+    tags: ['portfolio', 'AI', 'HCI'],
   },
   // {
   //   title: 'Augmented Reality Visualization for Cultural and Tourist Attractions',
@@ -75,6 +100,7 @@ export const papers: Paper[] = [
   //   type: 'demo',
   //   authors: ['Pan Hao', 'Wu Chao', 'Wu Liuyang', 'Fan Hong'],
   //   venue: 'Chinese Software Patent',
+  //   year: '',
   //   resources: [
   //   ],
   //   thumbnail: '/thumbnails/cultural-ar.png',

@@ -12,7 +12,7 @@ export default function About() {
     <div className="flex flex-col gap-6">
       <div className="w-full flex flex-col md:flex-row gap-8 justify-start">
         <Profile />
-        <div className="w-full flex flex-col gap-4">
+        <div className="w-full flex flex-col gap-4 text-[0.95rem]">
           <Names />
           {/* <div className="flex flex-col gap-1">
             <h1 className={`font-semibold text-4xl ${serif.className}`}>
@@ -21,8 +21,8 @@ export default function About() {
             
           </div> */}
           <p>
-            Hi! I'm Pan Hao, and I go by <span className={`${notoSerifSC.className}`}>潘 昊</span> in Chinese. I'm a second-year Ph.D. student at{' '}
-            University of Minnesota, Twin Cities, College of Science and Engineering, working
+            Hi! I'm Pan Hao, and I go by <span className={`${notoSerifSC.className}`}>潘 昊</span> in Chinese. I'm a 2nd year Computer Science Ph.D. student at{' '}
+            University of Minnesota, Twin Cities, working
             with <Tag name="qianwen">Qianwen Wang</Tag> as a member of the{' '}
             Visual Intelligence Lab. 
           </p>

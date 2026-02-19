@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open:*)",
+      "WebFetch(domain:www.arxiv.org)",
+      "WebFetch(domain:huemint.com)"
+    ]
+  }
+}

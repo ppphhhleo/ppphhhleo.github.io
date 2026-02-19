@@ -15,10 +15,10 @@ export default function NewsPage() {
 
   return (
     <div className="flex flex-col gap-5 mt-20">
-      <div className={`mb-1 font-semibold text-[1.5rem] ${serif.className} text-center`}>
+      <div className={`mb-1 font-semibold text-[1.5rem] ${serif.className} text-center text-[#2f4488] dark:text-[#e3f0f2]`}>
         What's new
       </div>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 text-[0.95rem]">
 
         <p> 
             2025/07 - <a href="https://arxiv.org/abs/2507.15559" target="_blank" rel="noopener noreferrer" className="underline">FlowForge</a>{" "}
