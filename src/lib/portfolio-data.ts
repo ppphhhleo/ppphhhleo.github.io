@@ -51,8 +51,8 @@ export const papers: Paper[] = [
     subtitle: 'A Case Study on Visual Insights',
     type: 'publication',
     authors: ['Shuyu Gan', 'James Mooney', 'Pan Hao', 'Renxiang Wang', 'Mingyi Hong', 'Qianwen Wang', 'Dongyeop Kang'],
-    venue: 'Preprint',
-    year: '',
+    venue: 'ACL Findings',
+    year: '2026',
     resources: [
       {
         type: 'Paper',

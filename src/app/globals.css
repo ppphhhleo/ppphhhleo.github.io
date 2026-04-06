@@ -8,6 +8,7 @@
   --badge-bg: #f7f4f560;
   --badge-border: #f7f4f580;
   --badge-preprint: #393348;
+  --badge-acl-findings: #8f2d1e;
   --badge-vis: #2c4f4e;
   --badge-chi: #e7494b;
   --badge-default: #393348;
@@ -32,6 +33,7 @@
     --badge-bg: #ffffff10;
     --badge-border: #ffffff25;
     --badge-preprint: #d8a8b4;
+    --badge-acl-findings: #ffb067;
     --badge-vis: #0ab273;
     --badge-chi: #ffc242;
     --badge-default: #d8a8b4;

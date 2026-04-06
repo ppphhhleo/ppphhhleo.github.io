@@ -6,8 +6,9 @@ import { useEffect, useState } from 'react';
 
 const venueColorVar: Record<string, string> = {
   Preprint: 'var(--badge-preprint)',
-  VIS:      'var(--badge-vis)',
-  CHI:      'var(--badge-chi)',
+  VIS: 'var(--badge-vis)',
+  CHI: 'var(--badge-chi)',
+  'ACL Findings': 'var(--badge-acl-findings)',
 };
 
 export default function Publications() {
