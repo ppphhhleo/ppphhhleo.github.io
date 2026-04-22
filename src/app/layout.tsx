@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import AmbientBackgroundController from '@/components/ambient-background-controller';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -34,7 +35,12 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <AmbientBackgroundController />
+        <div className="site-shell">
+          <div className="site-content">{children}</div>
+        </div>
+      </body>
     </html>
   );
 }

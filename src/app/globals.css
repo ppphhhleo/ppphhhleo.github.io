@@ -5,6 +5,15 @@
 :root {
   --background: #fffefb;
   --foreground: #171717;
+  --ambient-hue: 212deg;
+  --ambient-ink: rgba(255, 254, 251, 0.76);
+  --selection-bg: hsl(212deg 86% 72%);
+  --selection-text: hsl(0deg 0% 12%);
+  --ambient-glow-a: hsl(230deg 92% 85% / 0.54);
+  --ambient-glow-b: hsl(340deg 88% 86% / 0.36);
+  --ambient-glow-c: hsl(106deg 82% 88% / 0.48);
+  --ambient-grid-color: hsl(252deg 52% 32% / 0.12);
+  --ambient-sheen: hsl(308deg 70% 72% / 0.08);
   --badge-bg: #f7f4f560;
   --badge-border: #f7f4f580;
   --badge-preprint: #393348;
@@ -30,6 +39,8 @@
   :root {
     --background: #202d45;
     --foreground: #ededed;
+    --ambient-hue: 212deg;
+    --ambient-ink: rgba(32, 45, 69, 0.82);
     --badge-bg: #ffffff10;
     --badge-border: #ffffff25;
     --badge-preprint: #d8a8b4;
@@ -58,10 +69,64 @@ b {
 
 body {
   color: var(--foreground);
-  background: var(--background);
+  background-color: var(--background);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   font-family: 'Google Sans', Arial, Helvetica, sans-serif;
   font-size: 0.875rem;
   line-height: 1.5rem;
+  min-height: 100vh;
+}
+
+.site-shell {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.site-shell::before,
+.site-shell::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.site-shell::before {
+  z-index: -2;
+  background:
+    radial-gradient(circle at 15% 18%, var(--ambient-glow-a), transparent 0 34%),
+    radial-gradient(circle at 82% 20%, var(--ambient-glow-b), transparent 0 30%),
+    radial-gradient(circle at 50% 78%, var(--ambient-glow-c), transparent 0 38%),
+    linear-gradient(140deg, var(--ambient-ink), color-mix(in srgb, var(--ambient-ink) 78%, white));
+  filter: saturate(118%);
+}
+
+.site-shell::after {
+  z-index: -1;
+  opacity: 0.6;
+  background-image:
+    linear-gradient(115deg, transparent 0%, var(--ambient-sheen) 38%, transparent 72%),
+    radial-gradient(circle at center, var(--ambient-grid-color) 0 1px, transparent 1.2px);
+  background-position: center, 0 0;
+  background-size: cover, 22px 22px;
+  mix-blend-mode: multiply;
+}
+
+.site-content {
+  position: relative;
+  z-index: 0;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+::-moz-selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
 }
 
 @layer utilities {
