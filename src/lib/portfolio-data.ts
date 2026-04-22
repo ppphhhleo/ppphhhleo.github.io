@@ -17,6 +17,28 @@ export interface Paper {
 
 export const papers: Paper[] = [
   {
+    title: 'Beyond Chat and Clicks',
+    subtitle: 'GUI Agents for In-Situ Assistance via Live Interface Transformation',
+    type: 'publication',
+    authors: ['Pan Hao', 'Rishi Selvakumaran', 'Jacob Sun', 'Qianwen Wang'],
+    venue: 'Preprint',
+    year: '2026',
+    resources: [
+      {
+        type: 'Paper',
+        link: 'https://arxiv.org/abs/2604.14668',
+      },
+      {
+        type: 'Project',
+        link: 'https://visual-intelligence-umn.github.io/DOMSteer/',
+      },
+    ],
+    thumbnail: '/thumbnails/domsteer.png',
+    award: '',
+    note: '',
+    tags: ['portfolio', 'AI', 'VIS', 'HCI'],
+  },
+  {
     title: 'FlowForge',
     subtitle: 'Guiding the Creation of Multi-agent Workflows with Design Space Visualization as a Thinking Scaffold',
     type: 'publication',
