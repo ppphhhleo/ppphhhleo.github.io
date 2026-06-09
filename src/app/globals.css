@@ -72,10 +72,34 @@ body {
   background-color: var(--background);
   background-repeat: no-repeat;
   background-attachment: fixed;
-  font-family: 'Google Sans', Arial, Helvetica, sans-serif;
+  font-family: 'Avenir Next', 'Segoe UI', Arial, Helvetica, sans-serif;
   font-size: 0.875rem;
   line-height: 1.5rem;
   min-height: 100vh;
+}
+
+.font-sans-site {
+  font-family: 'Avenir Next', 'Segoe UI', Arial, Helvetica, sans-serif;
+}
+
+.font-serif-display {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+}
+
+.font-script-cjk {
+  font-family: 'STKaiti', 'Kaiti SC', 'KaiTi', cursive;
+}
+
+.font-serif-cjk {
+  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+}
+
+.font-dot-gothic {
+  font-family: 'MS Gothic', 'Osaka-Mono', monospace;
+}
+
+.font-mono-site {
+  font-family: 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 }
 
 .site-shell {

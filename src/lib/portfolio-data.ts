@@ -10,6 +10,7 @@ export interface Paper {
     link: string;
   }[];
   thumbnail: string;
+  thumbnailSize?: 'default' | 'large';
   award: string;
   note: string;
   tags: ('AI' | 'VIS' | 'HCI' | 'portfolio')[];
@@ -20,7 +21,7 @@ export const papers: Paper[] = [
     title: 'Beyond Chat and Clicks',
     subtitle: 'GUI Agents for In-Situ Assistance via Live Interface Transformation',
     type: 'publication',
-    authors: ['Pan Hao', 'Rishi Selvakumaran', 'Jacob Sun', 'Qianwen Wang'],
+    authors: ['Pan Hao', 'Rishi Selvakumaran*', 'Jacob Sun*', 'Qianwen Wang'],
     venue: 'Preprint',
     year: '2026',
     resources: [
@@ -34,6 +35,7 @@ export const papers: Paper[] = [
       },
     ],
     thumbnail: '/thumbnails/domsteer.png',
+    thumbnailSize: 'large',
     award: '',
     note: '',
     tags: ['portfolio', 'AI', 'VIS', 'HCI'],

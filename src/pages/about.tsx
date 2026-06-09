@@ -21,17 +21,16 @@ export default function About() {
             
           </div> */}
           <p>
-            Hi! I'm Pan Hao, and I go by <span className={`${notoSerifSC.className}`}>潘 昊</span> in Chinese. I'm a 2nd year Computer Science Ph.D. student at{' '}
+            Hi! I&apos;m Pan Hao, and I go by <span className={`${notoSerifSC.className}`}>潘 昊</span> in Chinese. I&apos;m a 2nd year Computer Science Ph.D. student at{' '}
             University of Minnesota, Twin Cities, working
             with <Tag name="qianwen">Qianwen Wang</Tag> as a member of the{' '}
             Visual Intelligence Lab. 
           </p>
 
           <p>
-            My research centers around Human–AI Collaboration by designing and
-            developing novel interactive visualizations and interfaces that make
-            people intuitively engage with <b>Generative AI and LLM Agents (computer-user, GUI-based)</b> that deliver adaptive and just-in-time guidance in professional scenarios,
-            including visual analytics and design authoring. 
+            My research centers on Human-AI Interaction, where I build
+            interactivity that helps people intuitively engage with agentic
+            systems across the interaction lifecycle for reliable alignment: designing, situating, auditing, and steering AI.
           </p>
           <p>
             I received my B.Eng degree at Wuhan University. I’m

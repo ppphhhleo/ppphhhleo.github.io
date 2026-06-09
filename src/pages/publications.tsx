@@ -58,7 +58,9 @@ export default function Publications() {
                 }}
               >
                 {/* Image */}
-                <div className="max-w-[400px] md:w-[260px] md:min-w-[260px]">
+                <div
+                  className={`max-w-[420px] ${publication.thumbnailSize === 'large' ? 'md:w-[300px] md:min-w-[300px]' : 'md:w-[260px] md:min-w-[260px]'}`}
+                >
                   <img
                     className="w-full rounded-2xl"
                     style={{
