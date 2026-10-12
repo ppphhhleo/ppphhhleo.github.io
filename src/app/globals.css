@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --font-charter: 'Charter', 'Charter BT', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   --background: #fffefb;
   --foreground: #171717;
   --ambient-hue: 212deg;
@@ -72,18 +73,18 @@ body {
   background-color: var(--background);
   background-repeat: no-repeat;
   background-attachment: fixed;
-  font-family: 'Avenir Next', 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-family: var(--font-charter);
   font-size: 0.875rem;
   line-height: 1.5rem;
   min-height: 100vh;
 }
 
 .font-sans-site {
-  font-family: 'Avenir Next', 'Segoe UI', Arial, Helvetica, sans-serif;
+  font-family: var(--font-charter);
 }
 
 .font-serif-display {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-family: var(--font-charter);
 }
 
 .font-script-cjk {

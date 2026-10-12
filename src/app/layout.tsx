@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import AmbientBackgroundController from '@/components/ambient-background-controller';
+import 'charter-webfont/charter.css';
 import './globals.css';
 
 const description =
