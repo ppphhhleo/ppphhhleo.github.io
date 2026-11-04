@@ -107,9 +107,9 @@ export default function Publications() {
                     {publication.authors.map((author, index) => (
                       <span key={index}>
                         <span
-                          className= {author === 'Pan Hao' ? 'underline' : ''}
+                          className= {author === 'Hao Pan' ? 'underline' : ''}
                           style={{
-                            fontWeight: author === 'Pan Hao' ? 640 : 400,
+                            fontWeight: author === 'Hao Pan' ? 640 : 400,
                           }}
                         >
                           {author}
@@ -120,6 +120,13 @@ export default function Publications() {
                       </span>
                     ))}
                   </div>
+
+                  <p
+                    className="mt-1 text-[0.9rem] leading-snug"
+                    style={{ color: 'var(--muted)' }}
+                  >
+                    {publication.summary}
+                  </p>
 
                   <div className="h-[6px]" />
 

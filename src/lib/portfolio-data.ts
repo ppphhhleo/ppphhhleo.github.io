@@ -1,6 +1,7 @@
 export interface Paper {
   title: string;
   subtitle: string;
+  summary: string;
   type: 'publication' | 'demo';
   authors: string[];
   venue: string;
@@ -20,8 +21,9 @@ export const papers: Paper[] = [
   {
     title: 'Beyond Chat and Clicks',
     subtitle: 'GUI Agents for In-Situ Assistance via Live Interface Transformation',
+    summary: 'Situated assistance via three GUI agent operations by modifying live interfaces: mutate, insert, and recompose.',
     type: 'publication',
-    authors: ['Pan Hao', 'Rishi Selvakumaran*', 'Jacob Sun*', 'Qianwen Wang'],
+    authors: ['Hao Pan', 'Rishi Selvakumaran*', 'Jacob Sun*', 'Qianwen Wang'],
     venue: 'Preprint',
     year: '2026',
     resources: [
@@ -43,8 +45,9 @@ export const papers: Paper[] = [
   {
     title: 'FlowForge',
     subtitle: 'Guiding the Creation of Multi-agent Workflows with Design Space Visualization as a Thinking Scaffold',
+    summary: 'Exploring multi-agent workflows through a hierarchical design space visualization.',
     type: 'publication',
-    authors: ['Pan Hao', 'Dongyeop Kang','Nick Hinds','Qianwen Wang'],
+    authors: ['Hao Pan', 'Dongyeop Kang','Nick Hinds','Qianwen Wang'],
     venue: 'VIS',
     year: '2025',
     resources: [
@@ -73,8 +76,9 @@ export const papers: Paper[] = [
   {
     title: 'Scaling Unverifiable Rewards',
     subtitle: 'A Case Study on Visual Insights',
+    summary: 'Scaling AI training for tasks whose quality is hard to verify, using visual insights as a case study.',
     type: 'publication',
-    authors: ['Shuyu Gan', 'James Mooney', 'Pan Hao', 'Renxiang Wang', 'Mingyi Hong', 'Qianwen Wang', 'Dongyeop Kang'],
+    authors: ['Shuyu Gan', 'James Mooney', 'Hao Pan', 'Renxiang Wang', 'Mingyi Hong', 'Qianwen Wang', 'Dongyeop Kang'],
     venue: 'ACL Findings',
     year: '2026',
     resources: [
@@ -95,8 +99,9 @@ export const papers: Paper[] = [
   {
     title: 'Incremental XAI',
     subtitle: 'Memorable Understanding of AI with Incremental Explanations',
+    summary: "Enhancing people's memorability and understanding of AI via incremental explanations.",
     type: 'publication',
-    authors: ['Jessica Bo', 'Pan Hao', 'Brian Lim'],
+    authors: ['Jessica Bo', 'Hao Pan', 'Brian Lim'],
     venue: 'CHI',
     year: '2024',
     resources: [
@@ -122,7 +127,7 @@ export const papers: Paper[] = [
   //   title: 'Augmented Reality Visualization for Cultural and Tourist Attractions',
   //   subtitle: '',
   //   type: 'demo',
-  //   authors: ['Pan Hao', 'Wu Chao', 'Wu Liuyang', 'Fan Hong'],
+  //   authors: ['Hao Pan', 'Wu Chao', 'Wu Liuyang', 'Fan Hong'],
   //   venue: 'Chinese Software Patent',
   //   year: '',
   //   resources: [
