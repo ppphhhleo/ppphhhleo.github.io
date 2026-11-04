@@ -5,6 +5,7 @@ import Links from '@/pages/links';
 import Email from '@/components/email';
 import Names from '@/components/names';
 import Pin from '@/pages/pin';
+import TechnicalTerm from '@/components/technical-term';
 
 export default function About() {
   
@@ -28,16 +29,16 @@ export default function About() {
           </p>
 
           <p>
-            My research centers on Human-AI Interaction, where I build
-            interactivity that helps people intuitively engage with agentic
-            systems across the interaction lifecycle for reliable alignment: designing, situating, auditing, and steering AI.
+            My research centers on <TechnicalTerm tone="rose">Human-AI Interaction</TechnicalTerm>, where I build
+            interactivity that helps people intuitively engage with <TechnicalTerm tone="blue">agentic
+            systems</TechnicalTerm> across the interaction lifecycle for <TechnicalTerm tone="green">reliable alignment</TechnicalTerm>: designing, situating, auditing, and steering AI.
           </p>
           <p>
             I received my B.Eng degree at Wuhan University. I’m
             honored to have worked with <Tag name="brian">Brian Lim</Tag>,
-            National University of Singapore in Explainable AI; and {' '}
-            <Tag name="fan">Fan Hong</Tag> at Wuhan University in Cultural
-            Tourism AR Visualization. 
+            National University of Singapore in <TechnicalTerm tone="amber">Explainable AI</TechnicalTerm>; and {' '}
+            <Tag name="fan">Fan Hong</Tag> at Wuhan University in <TechnicalTerm tone="cyan">Cultural
+            Tourism AR Visualization</TechnicalTerm>.
           </p>
           <p>
             Please reach out if you think we share ideas {':) '}          

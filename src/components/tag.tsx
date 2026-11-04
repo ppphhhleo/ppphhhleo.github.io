@@ -1,6 +1,4 @@
-'use client';
-
-import { useState } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 const linkMap: Record<string, { colorVar: string; url: string }> = {
   qianwen: {
@@ -30,23 +28,17 @@ export default function Tag({
   children,
 }: {
   name: string;
-  children: any;
+  children: ReactNode;
 }) {
-  const [isHovered, setIsHovered] = useState(false);
   const link = linkMap[name];
 
   return (
     <a
-      className="font-[640] transition-all duration-[0.1s]"
+      className="person-link"
       href={link?.url}
       target="_blank"
       rel="noreferrer"
-      style={{
-        color: isHovered ? link?.colorVar : '',
-        fontWeight: isHovered ? 680 : 640,
-      }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      style={{ '--person-accent': link?.colorVar } as CSSProperties}
     >
       {children}
     </a>
