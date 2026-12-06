@@ -9,12 +9,6 @@ export default function NewsPage() {
       <div className="flex flex-col gap-2 text-[0.95rem]">
 
         <p>
-          2026/11 - Served as a student volunteer at the IEEE VIS 2026 Tianjin satellite and hosted the second{' '}
-          <a href="https://visxgenai.github.io/" target="_blank" rel="noopener noreferrer" className="underline">VISxGenAI workshop</a>{' '}
-          in Boston.
-        </p>
-
-        <p>
             2025/07 - <a href="https://arxiv.org/abs/2507.15559" target="_blank" rel="noopener noreferrer" className="underline">FlowForge</a>{" "}
             is accepted to VIS&apos;25, Vienna, Austria.
         </p>
