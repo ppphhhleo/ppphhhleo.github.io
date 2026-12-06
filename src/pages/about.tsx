@@ -22,7 +22,7 @@ export default function About() {
             
           </div> */}
           <p>
-            Hi! I&apos;m Pan Hao, and I go by <span className={`${notoSerifSC.className}`}>潘 昊</span> in Chinese. I&apos;m a 2nd year Computer Science Ph.D. student at{' '}
+            Hi! I&apos;m Pan Hao, and I go by <span className={`${notoSerifSC.className}`}>潘 昊</span> in Chinese. I&apos;m a CS PhD student at{' '}
             University of Minnesota, Twin Cities, working
             with <Tag name="qianwen">Qianwen Wang</Tag> as a member of the{' '}
             Visual Intelligence Lab. 
