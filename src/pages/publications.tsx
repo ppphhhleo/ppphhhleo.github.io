@@ -56,7 +56,7 @@ function PublicationVideo({ id, title, video, expanded }: {
                   tabIndex={expanded ? undefined : -1}
                 />
                 <a
-                  className="mt-2 inline-block text-sm text-[color:var(--muted)] underline hover:text-[color:var(--link-hover)]"
+                  className="mt-2 inline-block text-[0.9rem] text-[color:var(--publication-detail)] underline hover:text-[color:var(--foreground)]"
                   href={`https://www.youtube.com/watch?v=${video.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -116,7 +116,7 @@ export default function Publications() {
   ];
 
   return (
-    <div className="flex flex-col gap-25 mt-25">
+    <div className="publication-list flex flex-col gap-25 mt-25">
       {portfolio.map((topic) => (
         <div key={topic.name}>
           <div className={`mb-8 font-semibold text-2xl ${serif.className} text-center text-[#2f4488] dark:text-[#ffc242]`}>
@@ -149,7 +149,7 @@ export default function Publications() {
                   {/* Venue */}
                   <div className="flex items-center gap-2">
                     <span
-                      className="text-sm font-bold px-3 py-1 rounded-full backdrop-blur-md shadow-sm"
+                      className="venue-badge text-sm font-bold px-3 py-1 rounded-full backdrop-blur-md shadow-sm"
                       style={{
                         backgroundColor: 'var(--badge-bg)',
                         borderWidth: 1,
@@ -175,28 +175,18 @@ export default function Publications() {
                   </h3>
 
                   {/* Authors */}
-                  {publication.authors.length > 0 && <div>
-                    {publication.authors.map((author, index) => (
-                      <span key={index}>
-                        <span
-                          className= {author === 'Hao Pan' ? 'underline' : ''}
-                          style={{
-                            fontWeight: author === 'Hao Pan' ? 640 : 400,
-                          }}
-                        >
-                          {author}
-                        </span>
-                        <span style={{ color: 'var(--muted-light)' }}>
+                  {publication.authors.length > 0 && (
+                    <div className="text-sm text-[color:var(--publication-authors)]">
+                      {publication.authors.map((author, index) => (
+                        <span key={index}>
+                          {author === 'Hao Pan' ? <strong className="text-black dark:text-[color:var(--foreground)]">{author}</strong> : author}
                           {index < publication.authors.length - 1 ? ', ' : ''}
                         </span>
-                      </span>
-                    ))}
-                  </div>}
+                      ))}
+                    </div>
+                  )}
 
-                  <p
-                    className="mt-1 text-[0.9rem] leading-snug"
-                    style={{ color: 'var(--muted)' }}
-                  >
+                  <p className="mt-1 text-[0.9rem] leading-snug text-[color:var(--publication-detail)]">
                     {publication.summary}
                   </p>
 
@@ -210,7 +200,7 @@ export default function Publications() {
                   )}
 
                   {/* Resources*/}
-                  <div className="flex flex-wrap gap-x-10 gap-y-2">
+                  <div className="flex flex-wrap gap-x-10 gap-y-2 text-[0.9rem] text-[color:var(--publication-detail)]">
                     {publication.resources.length === 0 && !publication.video ? (
                       <p style={{ color: 'var(--muted-light)' }}>Coming Soon</p>
                     ) : (
@@ -220,10 +210,7 @@ export default function Publications() {
                           href={resource.link}
                           target="_blank"
                           rel={`${resource.type === 'Paper' ? 'noopener' : ''} noreferrer`}
-                          className="transition-all duration-100"
-                          style={{ color: 'var(--muted)' }}
-                          onMouseEnter={(e) => e.currentTarget.style.color = 'var(--link-hover)'}
-                          onMouseLeave={(e) => e.currentTarget.style.color = ''}
+                          className="transition-colors duration-100 hover:text-[color:var(--foreground)] hover:underline focus-visible:underline"
                         >
                           {resource.type}
                         </a>
@@ -234,7 +221,7 @@ export default function Publications() {
                         type="button"
                         aria-expanded={openVideo === publication.subtitle}
                         aria-controls={`${videoId}-${index}`}
-                        className="group inline-flex items-center gap-1 text-[color:var(--muted)] transition-colors duration-100 hover:text-[color:var(--link-hover)] focus-visible:underline aria-expanded:underline"
+                        className="group inline-flex items-center gap-1 transition-colors duration-100 hover:text-[color:var(--foreground)] hover:underline focus-visible:underline aria-expanded:underline"
                         onClick={() => setOpenVideo((current) => current === publication.subtitle ? null : publication.subtitle)}
                       >
                         Video

@@ -37,7 +37,7 @@ export default function PublicationThumbnail({ src, title, inset }: {
     <>
       <button
         type="button"
-        className="relative block w-full cursor-zoom-in rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--link-hover)]"
+        className="teaser-frame relative block w-full cursor-zoom-in rounded-2xl border border-[color:var(--thumb-border)] p-[3px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--link-hover)]"
         aria-label={`Enlarge teaser for ${title}`}
         aria-haspopup="dialog"
         onPointerEnter={(event) => {
@@ -63,7 +63,7 @@ export default function PublicationThumbnail({ src, title, inset }: {
         }}
       >
         <img
-          className={`block w-full rounded-2xl border border-[color:var(--thumb-border)] ${inset ? 'bg-white p-4' : ''}`}
+          className={`block w-full rounded-xl bg-white ${inset ? 'p-4' : ''}`}
           src={src}
           alt={title}
         />

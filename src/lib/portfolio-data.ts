@@ -22,7 +22,7 @@ export const papers: Paper[] = [
   {
     title: 'Do AI Agents Really Conduct Visual Analytics?',
     subtitle: 'Tracing Hidden Trajectories Behind Successful Answers',
-    summary: 'Auditing the faithfulness and legibility of AI agent in visual analytics',
+    summary: 'Auditing the faithfulness and legibility of AI agent in open-ended visual analytics.',
     type: 'publication',
     authors: ['Hao Pan', 'Jacob Sun', 'Rishi Selvakumaran', 'Qianwen Wang'],
     venue: 'Preprint',
@@ -66,7 +66,7 @@ export const papers: Paper[] = [
   {
     title: 'FlowForge',
     subtitle: 'Guiding the Creation of Multi-agent Workflows with Design Space Visualization as a Thinking Scaffold',
-    summary: 'Exploring multi-agent workflows through a hierarchical design space visualization.',
+    summary: 'Exploring agentic workflows through a hierarchical and interactive design space.',
     type: 'publication',
     authors: ['Hao Pan', 'Dongyeop Kang','Nick Hinds','Qianwen Wang'],
     venue: 'VIS',
