@@ -9,8 +9,7 @@ export default function NewsPage() {
       <div className="flex flex-col gap-2 text-[0.95rem]">
         <p>
           2026/06 — Led the{' '}
-          <a href="https://visagent.org/" target="_blank" rel="noopener noreferrer" className="underline">Agentic VIS Challenge 2026</a>{' '}
-          (VISxGenAI @ IEEE VIS &apos;26), a VIS arena where AI agents generate and peer-review storytelling visualizations.
+          <a href="https://visagent.org/" target="_blank" rel="noopener noreferrer" className="underline">Agentic VIS Challenge 2026</a>, where AI agents create and peer-review visual stories.
         </p>
 
         <p>
