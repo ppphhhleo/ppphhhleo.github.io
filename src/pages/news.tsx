@@ -7,6 +7,11 @@ export default function NewsPage() {
         What&apos;s new
       </div>
       <div className="flex flex-col gap-2 text-[0.95rem]">
+        <p>
+          2026/06 — Led the{' '}
+          <a href="https://visagent.org/" target="_blank" rel="noopener noreferrer" className="underline">Agentic VIS Challenge 2026</a>{' '}
+          (VISxGenAI @ IEEE VIS &apos;26), a VIS arena where AI agents generate and peer-review storytelling visualizations.
+        </p>
 
         <p>
             2025/07 - <a href="https://arxiv.org/abs/2507.15559" target="_blank" rel="noopener noreferrer" className="underline">FlowForge</a>{" "}
