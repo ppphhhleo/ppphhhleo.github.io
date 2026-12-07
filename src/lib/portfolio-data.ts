@@ -11,13 +11,34 @@ export interface Paper {
     link: string;
   }[];
   thumbnail: string;
-  thumbnailSize?: 'default' | 'large';
+  thumbnailInset?: boolean;
+  video?: { kind: 'file'; src: string } | { kind: 'youtube'; id: string };
   award: string;
   note: string;
   tags: ('AI' | 'VIS' | 'HCI' | 'portfolio')[];
 }
 
 export const papers: Paper[] = [
+  {
+    title: 'Do AI Agents Really Conduct Visual Analytics?',
+    subtitle: 'Tracing Hidden Trajectories Behind Successful Answers',
+    summary: 'Auditing the faithfulness and legibility of AI agent in visual analytics',
+    type: 'publication',
+    authors: ['Hao Pan', 'Jacob Sun', 'Rishi Selvakumaran', 'Qianwen Wang'],
+    venue: 'Preprint',
+    year: '2026',
+    resources: [
+      {
+        type: 'Project',
+        link: 'https://ppphhhleo.github.io/webVA-agent-traces/',
+      },
+    ],
+    thumbnail: '/thumbnails/agent-traces-teaser.png',
+    thumbnailInset: true,
+    award: '',
+    note: '',
+    tags: ['portfolio', 'AI', 'VIS', 'HCI'],
+  },
   {
     title: 'Beyond Chat and Clicks',
     subtitle: 'GUI Agents for In-Situ Assistance via Live Interface Transformation',
@@ -37,7 +58,7 @@ export const papers: Paper[] = [
       },
     ],
     thumbnail: '/thumbnails/domsteer.png',
-    thumbnailSize: 'large',
+    video: { kind: 'file', src: '/videos/domsteer-demo.mp4' },
     award: '',
     note: '',
     tags: ['portfolio', 'AI', 'VIS', 'HCI'],
@@ -69,6 +90,7 @@ export const papers: Paper[] = [
       // },
     ],
     thumbnail: '/thumbnails/flowforge-layers.png',
+    video: { kind: 'file', src: '/videos/flowforge-vis.mp4' },
     award: '',
     note: '',
     tags: ['portfolio', 'AI', 'VIS', 'HCI'],
@@ -113,12 +135,9 @@ export const papers: Paper[] = [
         type: 'DOI',
         link: `https://arxiv.org/abs/2404.06733`,
       },
-      {
-        type: 'Video',
-        link: `https://www.youtube.com/watch?v=jfC0G34mLz0`,
-      },
     ],
     thumbnail: '/thumbnails/incremental-xai.jpg',
+    video: { kind: 'youtube', id: 'jfC0G34mLz0' },
     award: '',
     note: '',
     tags: ['portfolio', 'AI', 'HCI'],

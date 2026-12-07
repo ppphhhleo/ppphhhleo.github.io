@@ -11,10 +11,6 @@ export default function Links() {
           link: 'https://scholar.google.com/citations?user=xLWLJiYAAAAJ&hl=en',
         },
         {
-          name: 'Github',
-          link: 'https://github.com/ppphhhleo',
-        },
-        {
           name: 'Insta',
           link: 'https://www.instagram.com/ppphhhleo/',
         }
