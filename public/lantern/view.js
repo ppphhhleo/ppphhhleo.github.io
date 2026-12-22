@@ -1,5 +1,5 @@
 const get=s=>document.querySelector(s)
-const main=get('main'),model=get('#model'),wait=get('#wait'),scrub=get('#scrub'),audio=get('#score')
+const main=get('main'),model=get('#model'),wait=get('#wait'),scrub=get('#scrub')
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 const clock=t=>'0:'+String(Math.floor(t)).padStart(2,'0')
@@ -18,7 +18,6 @@ try{
   const home={yaw:0,el:0,zoom:1,x:0,y:0,open:1,lit:1}
   const v={...home},target={...home}
   let t=seconds,playing=false,spin=false,rate=1,music=false,scrubbing=false
-  let lastSync=-1000
   let previousTime=-1,chapter=-1,lastTime=0,ticket=0,dirty=true
   let w,h,aw,ah,centerX,centerY,selected=null,followUntil=0
   const frame=()=>{if(!ticket)ticket=requestAnimationFrame(draw)}
@@ -151,14 +150,13 @@ try{
     lastTime=now
     if(playing&&!document.hidden){
       t=Math.min(followUntil||seconds,t+Math.min(.35,delta)*rate)
-      if(music&&!audio.paused&&audio.readyState>=2&&Math.abs(audio.currentTime-t)>.22){
-        if(!audio.seeking&&now-lastSync>800&&audio.seekable.length&&audio.seekable.end(audio.seekable.length-1)>=t){
-          audio.currentTime=t;lastSync=now
-        }
+      if(voice&&context.state==='running'){
+        const trackTime=offset+(context.currentTime-started)*rate
+        if(Math.abs(trackTime-t)>.15)audioSync()
       }
       defaultPose()
       if(t>=(followUntil||seconds)){
-        playing=false;audio.pause()
+        playing=false;silence()
         if(followUntil){followUntil=0;get('#follow').textContent='回看拼入'}
         sync()
       }
@@ -183,16 +181,60 @@ try{
     dirty=false
     if((moving||spin||playing)&&!document.hidden)frame()
   }
-  function audioSync(){
-    if(!playing||!music||document.hidden){audio.pause();return}
-    lastSync=performance.now()
-    audio.playbackRate=rate
-    if(audio.readyState>=1)audio.currentTime=t
-    audio.play().catch(err=>{if(err.name!=='AbortError'&&music){music=false;sync()}})
+  // Decode the track once. A slow download cannot stall the 3D clock or
+  // make a later chapter start playing music from an earlier one.
+  let context,buffer,voice,file,decoding,started=0,offset=0
+  function loadTrack(){
+    return file??=fetch('./score.m4a?v=2',{priority:'low'}).then(res=>{
+      if(!res.ok)throw Error('Score unavailable')
+      return res.arrayBuffer()
+    }).catch(()=>{file=null;return null})
   }
-  audio.addEventListener('loadedmetadata',()=>{if(playing&&music&&t>.1)audio.currentTime=t})
+  if(!navigator.connection?.saveData)setTimeout(loadTrack,450)
+  function silence(){
+    if(!voice)return
+    voice.stop()
+    voice.disconnect()
+    voice=null
+  }
+  function audioSync(){
+    silence()
+    if(!playing||!music||!buffer||document.hidden||t>=seconds)return
+    if(context.state!=='running')context.resume().catch(()=>{})
+    const node=context.createBufferSource()
+    node.buffer=buffer
+    node.playbackRate.value=rate
+    node.connect(context.destination)
+    offset=t;started=context.currentTime
+    node.start(0,t)
+    voice=node
+  }
+  async function toggleMusic(){
+    music=!music;sync()
+    const button=get('#sound')
+    if(!music){button.removeAttribute('aria-busy');silence();return}
+    try{
+      context??=new (window.AudioContext||window.webkitAudioContext)()
+      const ready=context.resume()
+      if(!buffer){
+        button.setAttribute('aria-busy','true')
+        decoding??=loadTrack().then(bytes=>{
+          if(!bytes)throw Error('Score unavailable')
+          return context.decodeAudioData(bytes)
+        })
+        buffer=await decoding
+      }
+      await ready
+      button.removeAttribute('aria-busy')
+      audioSync()
+    }catch{
+      button.removeAttribute('aria-busy')
+      file=null;decoding=null;music=false
+      sync()
+    }
+  }
   function pause(){
-    spin=false;playing=false;audio.pause()
+    spin=false;playing=false;silence()
     if(followUntil){followUntil=0;get('#follow').textContent='回看拼入'}
     sync()
   }
@@ -215,8 +257,8 @@ try{
   get('#prev').onclick=()=>seek(stages[Math.max(0,track(t)-(t-stages[track(t)]>.65?0:1))])
   get('#next').onclick=()=>seek(marks[track(t)+1])
   get('#fullModel').onclick=()=>seek(seconds,false)
-  get('#speed').onchange=e=>{rate=+e.target.value;audio.playbackRate=rate;sync()}
-  get('#sound').onclick=()=>{music=!music;audioSync();sync()}
+  get('#speed').onchange=e=>{rate=+e.target.value;audioSync();sync()}
+  get('#sound').onclick=toggleMusic
   get('#clear').onclick=()=>{pause();selectBrick(null)}
   get('#follow').onclick=()=>{
     if(!selected)return
