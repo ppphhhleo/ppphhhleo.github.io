@@ -8,51 +8,152 @@
 <link rel="canonical" href="https://ppphhhleo.github.io/lantern/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="冬至 · 乐高花灯">
-<meta property="og:description" content="转一转乐高花灯，开合灯扇，点亮小兔。">
+<meta property="og:description" content="看 1,293 块积木拼成花灯。拖动时间轴，转一转，点亮小兔。">
 <meta property="og:url" content="https://ppphhhleo.github.io/lantern/">
 <meta property="og:image" content="https://ppphhhleo.github.io/lantern/lantern.webp">
 <meta property="og:image:alt" content="点亮兔影的乐高花灯">
-<meta name="description" content="转一转乐高花灯，开合灯扇，点亮小兔。">
+<meta name="description" content="看 1,293 块积木拼成花灯。拖动时间轴，转一转，点亮小兔。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23be3340' d='M20 37h8v10h-8zM12 2h24v6H12z'/%3E%3Crect fill='%23c03538' x='2' y='8' width='44' height='30' rx='15'/%3E%3Cellipse fill='%23ff973e' cx='24' cy='23' rx='11' ry='15'/%3E%3Cpath fill='%23f3ba5b' d='M12 37h24v4H12zM12 6h24v4H12z'/%3E%3C/svg%3E">
-<link rel="modulepreload" href="./stage.js">
+<link rel="modulepreload" href="./stage.js?v=build1">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#e6bacc;color:#591a30;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overscroll-behavior:none}
-main{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:none}
-main:before,main:after{position:absolute;inset:0;content:"";z-index:-1;pointer-events:none}
+:root{--ink:#55182b;--red:#a62b3f;--rose:#835060;--rule:#b061533d;--side:0px;--safe:max(14px,env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#e6bacc;overscroll-behavior:none}
+main{position:relative;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:none}
+main:before,main:after{position:absolute;inset:0;content:"";z-index:-1;pointer-events:none;transition:filter .6s,opacity .6s}
 main:before{background:center/100% 100% no-repeat url('./snow.webp')}
-main:after{background:radial-gradient(ellipse 43% 55% at center,#ffe8ac99,transparent 99%);transition:opacity .65s}
-main.night:after{opacity:0}main.night:before{filter:brightness(.76) saturate(.85)}main:before{transition:filter .6s}
+main:after{background:radial-gradient(ellipse 48% 51% at 49% 42%,#ffe8acaa,transparent 100%)}
+main.night:after{opacity:0}main.night:before{filter:brightness(.77) saturate(.85)}
 #model{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab;outline:0;opacity:0;transition:opacity .36s ease}
+#marker{position:absolute;top:-15px;left:-15px;width:30px;height:30px;border-radius:50%;pointer-events:none;border:2px solid #fffbda;box-shadow:0 0 0 1.5px #8d1839,0 1px 7px #7b183aaa,inset 0 0 0 1px #8d1839aa}
 #model:active{cursor:grabbing}#model:focus-visible{outline:2px solid #853347;outline-offset:-4px}
-.done #model{opacity:1}#wait{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .3s}
+#wait{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 #wait span{font:600 1.1rem "Songti SC",STSong,serif;letter-spacing:.18em}
-.done #wait{opacity:0}
 #wait img{max-width:95%;max-height:80vh;object-fit:contain}
 #wait p{position:absolute;bottom:9%;font-size:.93rem}
-footer{position:absolute;bottom:max(3.6vh,env(safe-area-inset-bottom,0px));inset-inline:0;display:flex;flex-direction:column;align-items:center;pointer-events:none;opacity:0;transition:opacity .32s}
-.done footer{opacity:1}
-aside{color:#612138;font:500 .92rem/1.65 "Songti SC",STSong,"PingFang SC",serif;letter-spacing:.09em;margin-bottom:11px;text-shadow:0 0 8px #fff,0 0 6px #fff,0 1px 2px #fff;transition:opacity .4s}
+.controls{opacity:0;visibility:hidden;transition:opacity .25s}
+.done .controls,.done #model{opacity:1;visibility:visible}
+button,select{color:inherit;font-family:inherit;font-size:.9rem;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{display:flex;align-items:center;justify-content:center;gap:5px;border:none;border-radius:14px;height:40px;padding:0 9px;background:none;font-family:inherit;font-size:.9rem;white-space:nowrap;transition:background .16s,transform .16s;flex:none}
+button:active{transform:scale(.95)}
+button:focus-visible,label:focus-within,#scrub:focus-visible{outline:2px solid #913c44;outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex:none}
+footer{position:absolute;bottom:var(--safe);inset-inline:0;display:flex;align-items:center;justify-content:center;pointer-events:none;gap:16px}
+aside{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:500 .92rem/1.55 "Songti SC",STSong,"PingFang SC",serif;letter-spacing:.09em;margin-bottom:10px;white-space:nowrap;text-shadow:0 0 8px #fff,0 0 6px #fff,0 1px 2px #fff;transition:opacity .3s}
 aside.shy{opacity:0}
-nav{pointer-events:auto;display:flex;align-items:center;background:linear-gradient(#fffaf2f5,#fff5edf5);padding:5px 7px;box-shadow:0 9px 30px #52143322,inset 0 0 0 1.5px #fff9ef,0 1px 3px #7b38381a;border:1px solid #c5897287;border-radius:26px;gap:3px}
-button{font:500 .89rem/1.25 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:inherit;cursor:pointer;display:flex;gap:5px;flex-direction:column;align-items:center;justify-content:center;border:0;background:none;border-radius:20px;height:61px;width:70px;transition:background .16s,transform .16s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button:active{transform:scale(.94)}button:focus-visible{outline:2px solid #913c44;outline-offset:1px}button:disabled{opacity:.38}
-#light.on,#spin.on{background:#a22a3a;color:#fff5e0;box-shadow:inset 0 0 0 2px #bc47514d}
-button svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;width:23px;height:23px}
-#plus,#minus{width:48px;height:48px;border-radius:50%}nav i{width:1px;height:28px;background:#b878684f;margin:0 5px}
-@media(hover:hover){button:hover{background:#e9c5bf6c}}
-@media(max-aspect-ratio:4/5){main:before{background-image:url('./winter.webp')}main:after{background:radial-gradient(ellipse 65% 38% at center,#ffe8ac80,transparent 99%)}}
-@media(max-width:560px){nav{gap:0;padding:5px 4px;border-radius:24px}nav i{margin:0 3px}button{width:clamp(48px,15vw,64px);height:60px}#plus,#minus{width:clamp(42px,11vw,48px)}}
-@media(max-height:540px) and (orientation:landscape){main:before{transform:scaleX(-1)}footer{left:auto;top:0;bottom:0;right:max(10px,env(safe-area-inset-right));justify-content:center}nav{flex-direction:column;gap:0;padding:4px;border-radius:24px}button,#plus,#minus{height:clamp(38px,14vh,60px);width:50px;gap:1px;font-size:.82rem}button svg{height:20px;width:20px}nav i{width:26px;height:1px;margin:4px}aside{display:none}}
+.paper{background:linear-gradient(#fffaf3fa,#fff5edfa);box-shadow:0 9px 30px #52143320,inset 0 0 0 1.5px #fffdf5,0 1px 3px #7b38381a;border:1px solid #c5897287;border-radius:24px;pointer-events:auto}
+#player{width:min(765px,calc(100% - 40px));padding:10px 20px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:0 16px;align-items:center}
+#meta,.tools,.transport,.time,.phase,.rate{display:flex;align-items:center}
+#meta{grid-column:1/-1;gap:14px;min-height:32px}
+.phase,.rate{position:relative;gap:5px;justify-content:center;cursor:pointer;white-space:nowrap;border-radius:9px}
+.phase{font:bold 1.18rem "Songti SC",STSong,serif;letter-spacing:.06em}
+.phase svg:first-child{width:20px;height:20px;color:var(--red);margin-right:2px}
+.phase svg:last-of-type,.rate svg{width:14px;height:14px}
+select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+#count,.time,.rate{font-variant-numeric:tabular-nums}
+#count{font-size:.88rem;color:var(--rose)}
+#fullModel{margin-left:auto;padding:0 4px;height:34px;color:var(--red);font-weight:600;font-size:.9rem}
+#fullModel svg{width:18px;height:18px}
+.transport{margin-left:-9px}
+#play{background:linear-gradient(145deg,#bf3847,#9d2036);color:#fff9ea;border-radius:22px;font-size:.94rem;font-weight:600;padding:0 14px;gap:6px;min-width:105px;box-shadow:inset 0 1px 0 #ffffff30,0 2px 5px #66132c22}
+#play svg{width:17px;height:17px;fill:currentColor;stroke:none}
+#prev,#next,#sound{padding:0;width:38px}
+#prev svg,#next svg{width:18px;fill:currentColor;stroke-width:1.3px}
+.time{gap:11px;font-size:.85rem;color:var(--rose)}
+#clock{color:var(--ink);font-weight:600}
+#scrubber{position:relative;flex:1;height:40px;display:flex;align-items:center;min-width:40px}
+.rail{position:absolute;height:5px;left:7px;right:7px;border-radius:6px;background:linear-gradient(to right,var(--red) 0 var(--progress),#e7cbc7 var(--progress) 100%)}
+.rail i{position:absolute;top:50%;width:4px;height:4px;background:#fff6e5;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #90503d55}
+#scrub{appearance:none;-webkit-appearance:none;margin:0;position:absolute;inset:0;cursor:pointer;width:100%;height:100%;padding:0;background:none;touch-action:none}
+#scrub::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#a7253a;border:2px solid #fff9e9;box-shadow:0 0 0 1px #b05857,0 2px 4px #8e263f40}
+#scrub::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#a7253a;border:2px solid #fff9e9;box-shadow:0 0 0 1px #b05857}
+.tools{gap:3px;margin-right:-6px}
+.rate{min-width:52px;height:40px;font-size:.9rem;font-weight:600;gap:3px}
+#silentMark{display:none}#sound.muted #silentMark{display:block}#sound.muted #waves{display:none}
+#chapters{display:flex;justify-content:space-between;grid-column:1/-1;gap:2px;border-top:1px solid var(--rule);padding-top:7px;margin:9px -4px -2px}
+#chapters button{height:32px;padding:0 10px;border-radius:11px;font-size:.89rem;color:#7b4856}
+#chapters [aria-current=true]{background:#f6dfd8;color:#9b2137;font-weight:650}
+nav{position:fixed;right:max(env(safe-area-inset-right),22px);top:44%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px}
+nav button{width:55px;height:58px;border-radius:17px;flex-direction:column;gap:3px;font-size:.875rem;padding:0}
+nav i{height:1px;width:28px;background:var(--rule);margin:2px}
+#plus,#minus{height:44px}
+#light.on,#spin.on{background:#f8ded5;color:#a22a3a}
+@media(min-width:986px) and (min-height:541px){main:before{transform:scaleX(-1)}}
+#picked{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:4px 6px 4px 14px;font-size:.85rem;white-space:nowrap;border-radius:18px;max-width:calc(100vw - 12px);font-variant-numeric:tabular-nums}
+#picked button{height:34px;padding:0 7px;font-size:inherit}
+#follow{background:var(--red);color:white}#clear svg{width:18px}
+@media(hover:hover){button:not(:disabled):hover,label:hover{background-color:#e9c5bf76}#play:hover{filter:brightness(1.08)}}
+@media(max-aspect-ratio:4/5){main:before{background-image:url('./winter.webp')}main:after{background:radial-gradient(ellipse 68% 42% at 50% 45%,#ffe8ac80,transparent)}}
+@media(min-width:701px) and (max-width:985px){nav{top:calc(50% - 84px);right:10px}nav button{width:48px;height:51px}#chapters button{padding:0 5px}}
+@media(min-width:701px) and (max-height:700px){#chapters{display:none}aside{display:none}nav{top:calc(50% - 52px)}nav button{height:46px;font-size:.8rem}#plus,#minus{height:34px}nav svg{width:18px;height:18px}}
+@media(max-width:700px) and (orientation:portrait), (max-width:700px) and (min-height:541px){
+  footer{width:min(430px,calc(100% - 20px));margin:auto;flex-direction:column;gap:0}
+  #player{width:100%;display:grid;grid-template-columns:auto 1fr auto;padding:9px 15px 7px;gap:0 3px;border-radius:23px 23px 0 0;border-bottom:0;box-shadow:0 -2px 17px #52143310}
+  #meta{gap:9px}#fullModel{font-size:.85rem}#count{font-size:.82rem}
+  .phase{font-size:1.05rem;gap:2px}.phase svg:first-child{width:18px;height:18px}
+  .time{grid-column:1/-1;grid-row:2;font-size:.81rem}
+  #scrubber{height:33px}
+  .transport{margin-left:-5px}#play{min-width:101px}
+  .tools{grid-column:3}
+  #chapters{display:none}
+  nav.paper{position:static;transform:none;width:100%;flex-direction:row;border-top:1px solid var(--rule);justify-content:space-between;gap:0;padding:5px 10px 6px;border-radius:0 0 23px 23px;box-shadow:0 8px 13px #52143312}
+  nav button{height:50px;width:16%;gap:2px;border-radius:14px;font-size:.86rem}
+  #plus,#minus{width:13%}nav i{width:1px;height:22px}
+  aside{font-size:.86rem}
+}
+@media(max-width:365px){#player{padding:7px 10px}#count{font-size:.77rem}#meta{gap:5px}.phase svg:first-child,#fullModel svg{display:none}.phase{font-size:1rem}#prev,#next,#sound{width:34px}#picked{font-size:.75rem}}
+@media(max-height:680px){aside{display:none}}
+@media(max-height:540px) and (orientation:landscape){
+  main:before{transform:scaleX(-1)}footer{left:max(8px,env(safe-area-inset-left));right:max(76px,calc(env(safe-area-inset-right) + 68px));bottom:max(7px,env(safe-area-inset-bottom))}
+  nav.paper{top:50%;right:max(6px,env(safe-area-inset-right));gap:0;padding:4px}
+  nav button,#plus,#minus{width:46px;height:clamp(32px,14vh,57px);font-size:.8rem;gap:1px}
+  nav svg{width:19px;height:19px}#chapters{display:none}
+  #player{width:100%;gap:0 7px;padding:3px 13px 5px;border-radius:20px}
+  #prev,#next,#sound{width:32px}#play{min-width:91px;font-size:.84rem;padding:0 10px;height:35px}
+  #meta{min-height:26px}.phase{font-size:1rem}
+  #fullModel{height:29px}#count{font-size:.82rem}
+  .time{gap:6px;font-size:.78rem}
+}
+@media(max-height:540px) and (max-width:565px) and (orientation:landscape){#play span,#end,.phase svg:first-child,#fullModel svg{display:none}#play{min-width:36px;padding:0}#player{padding-inline:8px}#count{font-size:.72rem}#meta{gap:3px}.rate{min-width:39px}}
+@media(max-height:330px) and (orientation:landscape){nav span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<canvas id="model" tabindex="0" aria-label="乐高花灯 3D 模型。拖动或用方向键旋转，双指缩放，双击查看细节。"></canvas>
+<canvas id="model" tabindex="0" aria-label="乐高花灯 3D 模型。拖动旋转，双指缩放，轻点查看零件，双击放大。"></canvas>
+<div id="marker" hidden aria-hidden="true"></div>
 <div id="wait" role="status"><span>正在挂花灯…</span></div>
+<audio id="score" src="./score.m4a" preload="none"></audio>
+<div class="controls">
 <footer>
-<aside>拖动旋转　·　双击看细节</aside>
-<nav aria-label="花灯控制">
+<aside>拖动旋转　·　轻点积木看拼法</aside>
+<div id="picked" class="paper" hidden>
+<span id="piece"></span><button id="follow">回看拼入</button><button id="clear" aria-label="取消选中"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+</div>
+<section id="player" class="paper" aria-label="花灯拼搭时间轴">
+<div id="meta">
+<label class="phase"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM2 13l10 5 10-5M2 17l10 5 10-5"/></svg><span id="current">花灯全景</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg><select id="phase" aria-label="跳到拼搭章节"></select></label>
+<span id="count"></span>
+<button id="fullModel"><svg viewBox="0 0 24 24"><path d="M12 2 2 7.5v10L12 23l10-5.5v-10Z M2 7.5l10 5.5 10-5.5M12 13v10M7 5l10 5"/></svg>看成品</button>
+</div>
+<div class="transport">
+<button id="prev" aria-label="上一章"><svg viewBox="0 0 24 24"><path d="M5 4v16M20 4 8 12l12 8z"/></svg></button>
+<button id="play"><svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg><span>开始拼搭</span></button>
+<button id="next" aria-label="下一章"><svg viewBox="0 0 24 24"><path d="M19 4v16M4 4l12 8-12 8z"/></svg></button>
+</div>
+<div class="time"><span id="clock">0:56</span>
+<div id="scrubber"><div class="rail"></div><input id="scrub" type="range" value="56" min="0" max="56" step="0.01" aria-label="拼搭进度"></div><span id="end">0:56</span></div>
+<div class="tools">
+<label class="rate"><span id="rate">1×</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg><select id="speed" aria-label="播放速度">
+<option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+<button id="sound" aria-label="打开配乐" class="muted"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 8q3 4 0 8M19 5q6 7 0 14"/><path id="silentMark" d="m16 9 6 6m0-6-6 6"/></svg></button>
+</div>
+<div id="chapters" aria-label="拼搭章节"></div>
+</section>
+<nav class="paper" aria-label="花灯控制">
 <button id="wings"><svg viewBox="0 0 24 24"><path d="m2 6 6-3v15l-6 3zm20 0-6-3v15l6 3zM8 3h8M8 18h8M12 7v7"/></svg><span>合上</span></button>
 <button id="light" class="on"><svg viewBox="0 0 24 24"><path d="M8.5 16.5c0-3.2-3.2-4.1-3.2-8a6.7 6.7 0 1 1 13.4 0c0 3.9-3.2 4.8-3.2 8ZM9 19.5h6M10.5 22h3M12 16v-5L10 9m2 2 2-2"/></svg><span>熄灯</span></button>
 <button id="spin"><svg viewBox="0 0 24 24"><path d="M7 9.5V5l5-2 5 2v4.5M7 5l5 2 5-2M12 7v5M5 10.5C2.9 11.4 2 12.7 2 14c0 2.5 4.5 4.5 10 4.5s10-2 10-4.5c0-1.3-.9-2.6-3-3.5M9 15l3 3.5L9 22"/></svg><span>旋转</span></button>
@@ -62,6 +163,7 @@ button svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;
 <button id="plus" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button>
 </nav>
 </footer>
+</div>
 </main>
-<script type="module" src="./view.js"></script>
+<script type="module" src="./view.js?v=build1"></script>
 </body></html>
