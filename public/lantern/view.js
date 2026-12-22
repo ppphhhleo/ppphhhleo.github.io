@@ -5,6 +5,10 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 const clock=t=>'0:'+String(Math.floor(t)).padStart(2,'0')
 const labels=['灯座','灯身','人物','灯顶','总装','点灯','展灯','金檐','全景']
 const titles=['拼搭灯座','装上灯窗','年节人物','搭起灯顶','花灯总装','点亮兔影','展开灯扇','金檐细节','花灯全景']
+// Keep the film links usable while the 3D engine loads or if WebGL is unavailable.
+const films=get('#films'),saveVideo=get('#saveVideo')
+saveVideo.onclick=()=>films.showModal()
+films.onclick=e=>{if(e.target===films)films.close()}
 try{
   const {studio,marks,seconds,shot,smooth,openAt,lightAt,slideAt}=await import('./stage.js?v=build1')
   const app=studio(model,{rabbit:true})
@@ -145,6 +149,7 @@ try{
   }
   function draw(now){
     ticket=0
+    if(films.open)return
     const delta=Math.max(0,(now-lastTime)/1000)
     const dt=Math.min(.1,delta)
     lastTime=now
@@ -199,7 +204,7 @@ try{
   }
   function audioSync(){
     silence()
-    if(!playing||!music||!buffer||document.hidden||t>=seconds)return
+    if(!playing||!music||!buffer||document.hidden||films.open||t>=seconds)return
     if(context.state!=='running')context.resume().catch(()=>{})
     const node=context.createBufferSource()
     node.buffer=buffer
@@ -253,6 +258,12 @@ try{
     audioSync();sync()
   }
   get('#play').onclick=play
+  saveVideo.addEventListener('click',silence)
+  films.onclose=()=>{
+    lastTime=performance.now()
+    audioSync()
+    frame()
+  }
   get('#phase').onchange=e=>seek(stages[+e.target.value])
   get('#prev').onclick=()=>seek(stages[Math.max(0,track(t)-(t-stages[track(t)]>.65?0:1))])
   get('#next').onclick=()=>seek(marks[track(t)+1])
@@ -351,7 +362,7 @@ try{
     if(acts[e.key]){e.preventDefault();interrupt();acts[e.key]();sync()}
   }
   addEventListener('keydown',e=>{
-    if(e.defaultPrevented||['INPUT','BUTTON','SELECT'].includes(e.target.tagName))return
+    if(films.open||e.defaultPrevented||['INPUT','BUTTON','SELECT'].includes(e.target.tagName))return
     if(e.code==='Space'){e.preventDefault();play()}
     if(e.code==='ArrowRight')seek(t+.5)
     if(e.code==='ArrowLeft')seek(t-.5)

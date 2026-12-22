@@ -122,6 +122,30 @@ nav i{height:1px;width:28px;background:var(--rule);margin:2px}
 }
 @media(max-height:540px) and (max-width:565px) and (orientation:landscape){#play span,#end,.phase svg:first-child,#fullModel svg{display:none}#play{min-width:36px;padding:0}#player{padding-inline:8px}#count{font-size:.72rem}#meta{gap:3px}.rate{min-width:39px}}
 @media(max-height:330px) and (orientation:landscape){nav span{display:none}}
+#saveVideo{position:fixed;top:max(16px,calc(env(safe-area-inset-top) + 8px));left:max(16px,calc(env(safe-area-inset-left) + 8px));height:44px;color:var(--red);font-weight:600;gap:7px;padding:0 16px}
+#saveVideo svg,.edition svg{width:19px;height:19px;stroke-width:1.9}
+#films{width:min(382px,calc(100vw - 28px));max-height:calc(100dvh - 24px);padding:0;color:var(--ink);overscroll-behavior:contain;background:#fff8f0}
+#films::backdrop{background:#3f0f22a6}
+#films section{padding:22px 18px 19px}
+#films h2{font:700 1.32rem/1.4 "Songti SC",STSong,serif;letter-spacing:.07em;margin:0 4px}
+#films p{font-size:.85rem;line-height:1.6;color:var(--rose);margin:5px 4px 14px}
+#films form{float:right;margin:-8px -8px 0 0}
+#films button{width:44px;height:44px;color:var(--red)}
+.edition{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;cursor:pointer;border:1px solid #a2484538;background:#fffdf9;border-radius:16px;padding:10px 12px 10px 8px;min-height:90px;touch-action:manipulation}
+.edition+.edition{margin-top:9px}
+.edition:hover,.edition:active,.edition:focus-visible{background:#fceddf;border-color:#b7605c}
+.edition picture{width:76px;flex:none;text-align:center;line-height:0}
+.edition img{max-height:68px;max-width:100%;border-radius:4px;box-shadow:0 1px 4px #7e333422}
+.edition strong{font-size:1rem;font-weight:600}
+.edition small{display:block;margin-top:5px;line-height:1.45;font-size:.79rem;color:var(--rose);font-variant-numeric:tabular-nums}
+.edition svg{margin-left:auto;box-sizing:content-box;padding:8px;border-radius:50%;color:#fffaf3;background:var(--red)}
+#films .saveTip{margin:14px 4px 0;font-size:.81rem}
+@media(max-width:370px){#films section{padding-inline:12px}.edition{gap:8px;padding-right:8px}.edition picture{width:58px}.edition small{font-size:.72rem}.edition svg{padding:6px}}
+@media(max-height:450px) and (min-width:540px){
+  #films{width:min(716px,calc(100vw - 44px))}#films section{padding:16px}
+  .editions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.edition+.edition{margin:0}
+  .edition{gap:8px}.edition picture{width:60px}.edition small{font-size:.72rem}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -168,5 +192,28 @@ nav i{height:1px;width:28px;background:var(--rule);margin:2px}
 </footer>
 </div>
 </main>
-<script type="module" src="./view.js?v=build2"></script>
+<button id="saveVideo" class="paper" aria-haspopup="dialog" aria-controls="films">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载视频
+</button>
+<dialog id="films" class="paper" aria-labelledby="filmTitle" aria-describedby="filmInfo">
+<section>
+<form method="dialog"><button aria-label="关闭" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+<h2 id="filmTitle">下载花灯短片</h2>
+<p id="filmInfo">25 秒 · MP4 · 含片尾二维码</p>
+<div class="editions">
+<a class="edition" href="./LEGO-Solstice-Vertical.mp4" download="LEGO-Solstice-Vertical.mp4" target="_blank" rel="noopener">
+<picture><img src="./vertical.jpg" loading="lazy" alt=""></picture>
+<span><strong>竖版　9:16</strong><small>1080 × 1920 · 20.1 MB</small></span>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+</a>
+<a class="edition" href="./LEGO-Solstice-Horizontal.mp4" download="LEGO-Solstice-Horizontal.mp4" target="_blank" rel="noopener">
+<picture><img src="./horizontal.jpg" loading="lazy" alt=""></picture>
+<span><strong>横版　16:9</strong><small>1920 × 1080 · 20.2 MB</small></span>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+</a>
+</div>
+<p class="saveTip">在 iPhone 上，用「文件」打开下载的视频，轻点「分享」，再选「存储视频」即可保存到相册。</p>
+</section>
+</dialog>
+<script type="module" src="./view.js?v=films1"></script>
 </body></html>
