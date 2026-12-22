@@ -5,7 +5,7 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 const clock=t=>'0:'+String(Math.floor(t)).padStart(2,'0')
 const labels=['灯座','灯身','人物','灯顶','总装','点灯','展灯','金檐','全景']
 const titles=['拼搭灯座','装上灯窗','年节人物','搭起灯顶','花灯总装','点亮兔影','展开灯扇','金檐细节','花灯全景']
-// Keep the film links usable while the 3D engine loads or if WebGL is unavailable.
+// Wire the film dialog independently so it also works in the WebGL fallback.
 const films=get('#films'),saveVideo=get('#saveVideo')
 saveVideo.onclick=()=>films.showModal()
 films.onclick=e=>{if(e.target===films)films.close()}
@@ -377,5 +377,6 @@ try{
 } catch(error){
   console.error(error)
   wait.innerHTML='<img alt="乐高花灯" src="./lantern.webp"><p>请用支持 WebGL 2 的浏览器打开互动花灯</p>'
+  wait.append(saveVideo)
   get('.controls').hidden=true
 }
